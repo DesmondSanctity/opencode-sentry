@@ -1,0 +1,9 @@
+.env
+node_modules/
+runs/
+probe/
+scripts/probe.sh
+scripts/extract-fixture.mjs
+PLAN.md
+TECHNICAL.md
+CLAUDE.md
