@@ -2,7 +2,25 @@
   "name": "opencode-sentry",
   "version": "0.1.0",
   "description": "Sentry Agent Tracing for opencode: model calls, tool calls, tokens, cost and conversations.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "sentry",
+    "agent-tracing",
+    "opentelemetry",
+    "gen-ai",
+    "llm",
+    "observability"
+  ],
   "license": "MIT",
+  "author": "Desmond Obisi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DesmondSanctity/opencode-sentry.git",
+    "directory": "plugin"
+  },
+  "homepage": "https://github.com/DesmondSanctity/opencode-sentry#readme",
+  "bugs": "https://github.com/DesmondSanctity/opencode-sentry/issues",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
@@ -19,7 +37,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "prepack": "cp ../README.md ../LICENSE .",
+    "postpack": "rm README.md LICENSE"
   },
   "dependencies": {
     "@sentry/conventions": "^0.38.0",
