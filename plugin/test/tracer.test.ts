@@ -11,7 +11,7 @@ const USAGE = { input: 10, output: 5, reasoning: 0, cacheRead: 0, cacheWrite: 0 
 
 function trace(signals: readonly Signal[], captureContent = false): RecordingSink {
   const sink = new RecordingSink()
-  const tracer = new AgentTracer(sink, { captureContent, maxAttributeBytes: 8192 })
+  const tracer = new AgentTracer(sink, { captureContent, maxAttributeBytes: 8192, tags: {} })
   for (const signal of signals) tracer.handle(signal)
   return sink
 }
@@ -244,9 +244,22 @@ describe("AgentTracer turn lifecycle", () => {
     expect(sink.byOp("gen_ai.chat")[0]?.attributes["opencode.request.kind"]).toBe("primary")
   })
 
+  it("puts the configured tags on every span", () => {
+    const sink = new RecordingSink()
+    const tracer = new AgentTracer(sink, {
+      captureContent: false,
+      maxAttributeBytes: 8192,
+      tags: { run: "baseline-1" },
+    })
+    for (const signal of signalsFrom(loadFixture("subagent-run.jsonl"))) tracer.handle(signal)
+
+    expect(sink.spans.length).toBeGreaterThan(0)
+    expect(sink.spans.every((span) => span.attributes["run"] === "baseline-1")).toBe(true)
+  })
+
   it("closes everything on shutdown", () => {
     const sink = new RecordingSink()
-    const tracer = new AgentTracer(sink, { captureContent: false, maxAttributeBytes: 8192 })
+    const tracer = new AgentTracer(sink, { captureContent: false, maxAttributeBytes: 8192, tags: {} })
     tracer.handle({ type: "turn.started", sessionID: "s", at: 0 })
     tracer.handle({ type: "tool.started", sessionID: "s", at: 1, callID: "c", tool: "shell", input: {} })
     tracer.shutdown(99)

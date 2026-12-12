@@ -23,7 +23,6 @@ export function createSentrySink(config: Config): SpanSink {
     release: config.release,
     debug: config.debug,
   })
-  Sentry.setTags(config.tags)
 
   return {
     start(span: SpanStart): SpanHandle {

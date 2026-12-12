@@ -28,12 +28,14 @@ import {
   userMessage,
 } from "./content.js"
 import type { Signal, SignalType, ModelRef, OutputPart, TurnOutcome } from "./signals.js"
-import type { Attributes, SpanHandle, SpanSink } from "./sink.js"
+import type { Attributes, SpanHandle, SpanSink, SpanStart } from "./sink.js"
 import { usageAttributes } from "./usage.js"
 
 export interface TracerOptions {
   readonly captureContent: boolean
   readonly maxAttributeBytes: number
+  /** Added to every span as attributes: Sentry scope tags don't reach spans started this way. */
+  readonly tags: Readonly<Record<string, string>>
 }
 
 /** Defined by the OpenTelemetry GenAI conventions but not yet exported by `@sentry/conventions`. */
@@ -175,6 +177,10 @@ export class AgentTracer {
     for (const session of this.sessions.values()) this.endTurn(session, at, { status: "interrupted" })
   }
 
+  private startSpan(span: SpanStart): SpanHandle {
+    return this.sink.start({ ...span, attributes: { ...this.options.tags, ...span.attributes } })
+  }
+
   private session(id: string): Session {
     const existing = this.sessions.get(id)
     if (existing) return existing
@@ -207,7 +213,7 @@ export class AgentTracer {
     session.prompt = undefined
 
     const turn: Turn = {
-      span: this.sink.start({
+      span: this.startSpan({
         name: agentSpanName(session.agent),
         op: GEN_AI_INVOKE_AGENT,
         startTime: at,
@@ -319,7 +325,7 @@ export class AgentTracer {
     }
 
     turn.chats.set(signal.messageID, {
-      span: this.sink.start({
+      span: this.startSpan({
         name: `chat ${signal.model.modelID}`,
         op: GEN_AI_CHAT,
         startTime: signal.at,
@@ -385,7 +391,7 @@ export class AgentTracer {
 
     turn.tools.set(
       signal.callID,
-      this.sink.start({
+      this.startSpan({
         name: `execute_tool ${signal.tool}`,
         op: GEN_AI_EXECUTE_TOOL,
         startTime: signal.at,
