@@ -171,25 +171,9 @@ Results go to `runs/bench/<label>/results.jsonl`, one line per run.
 - Adding an `AGENTS.md` that says how go-flush is tested stopped those detours. In the two heaviest tasks, tool calls into `/tmp` went from 50 to 0, and real CLI runs from 25 to 3.
 - Total cost didn't fall (+5%): the agent spent the saved calls writing tests and running `make lint`. The work got better for the same money.
 
-## Development
+## Contributing
 
-```bash
-cd plugin
-npm install
-npm run check     # typecheck, lint, format check, tests
-```
-
-Tests run on payloads recorded from real opencode sessions, in [`plugin/test/fixtures`](plugin/test/fixtures).
-
-To try a change end to end, run `scripts/trace.sh [provider/model]`. It runs opencode with the local plugin on a small sandbox task and sends the traces to the DSN in `.env`.
-
-To release, bump `version` in `plugin/package.json`, commit, then push a matching tag. GitHub Actions checks the package and publishes it to npm with provenance, through npm trusted publishing:
-
-```bash
-git tag v0.1.1 && git push origin v0.1.1
-```
-
-Don't edit `plugin/src` while opencode is running with it. opencode hot-reloads the plugin, which splits the turn in progress in two.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, guidelines and releases.
 
 ## License
 
