@@ -266,4 +266,15 @@ describe("AgentTracer turn lifecycle", () => {
 
     expect(sink.spans.every((span) => span.endTime === 99)).toBe(true)
   })
+
+  it("labels turns still open on shutdown as plugin_unloaded, not interrupted", () => {
+    const sink = new RecordingSink()
+    const tracer = new AgentTracer(sink, { captureContent: false, maxAttributeBytes: 8192, tags: {} })
+    tracer.handle({ type: "turn.started", sessionID: "s", at: 0 })
+    tracer.handle({ type: "tool.started", sessionID: "s", at: 1, callID: "c", tool: "shell", input: {} })
+    tracer.shutdown(99)
+
+    expect(sink.byOp("gen_ai.invoke_agent")[0]?.attributes["opencode.turn.outcome"]).toBe("plugin_unloaded")
+    expect(sink.byOp("gen_ai.execute_tool")[0]?.error).toBe("Plugin unloaded before the tool finished")
+  })
 })

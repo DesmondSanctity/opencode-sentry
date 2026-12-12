@@ -36,6 +36,8 @@ export type TurnOutcome =
   | { readonly status: "succeeded" }
   | { readonly status: "interrupted" }
   | { readonly status: "failed"; readonly message: string }
+  /** The plugin stopped while the turn ran: opencode exited mid-turn or hot-reloaded the plugin. */
+  | { readonly status: "plugin_unloaded" }
 
 /**
  * A model call is identified by the assistant message it produces. Step events carry that ID;

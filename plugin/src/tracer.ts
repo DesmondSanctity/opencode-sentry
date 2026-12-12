@@ -174,7 +174,7 @@ export class AgentTracer {
 
   /** Ends every open span, for when opencode unloads the plugin mid-turn. */
   shutdown(at: number): void {
-    for (const session of this.sessions.values()) this.endTurn(session, at, { status: "interrupted" })
+    for (const session of this.sessions.values()) this.endTurn(session, at, { status: "plugin_unloaded" })
   }
 
   private startSpan(span: SpanStart): SpanHandle {
@@ -244,11 +244,12 @@ export class AgentTracer {
     session.turn = undefined
     session.requests.length = 0
 
+    const cause = outcome.status === "plugin_unloaded" ? "Plugin unloaded" : "Turn ended"
     for (const messageID of turn.chats.keys()) {
-      this.failChat(turn, messageID, at, "Turn ended before the model call finished")
+      this.failChat(turn, messageID, at, `${cause} before the model call finished`)
     }
     for (const [callID, span] of turn.tools) {
-      span.fail("Turn ended before the tool finished")
+      span.fail(`${cause} before the tool finished`)
       span.end(at)
       turn.tools.delete(callID)
     }
