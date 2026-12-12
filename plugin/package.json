@@ -1,6 +1,6 @@
 {
   "name": "opencode-sentry",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sentry Agent Tracing for opencode: model calls, tool calls, tokens, cost and conversations.",
   "keywords": [
     "opencode",
@@ -16,8 +16,7 @@
   "author": "Desmond Obisi",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DesmondSanctity/opencode-sentry.git",
-    "directory": "plugin"
+    "url": "git+https://github.com/DesmondSanctity/opencode-sentry.git"
   },
   "homepage": "https://github.com/DesmondSanctity/opencode-sentry#readme",
   "bugs": "https://github.com/DesmondSanctity/opencode-sentry/issues",
