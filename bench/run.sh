@@ -4,7 +4,8 @@
 #   bench/run.sh <label> [task...]        e.g. bench/run.sh baseline
 #
 # Env: BENCH_RUNS (default 3), BENCH_MODEL (default opencode-go/glm-5.3-flash),
-#      BENCH_TIMEOUT seconds per run (default 900). SENTRY_DSN comes from .env.
+#      BENCH_TIMEOUT seconds per run (default 900), BENCH_FIX a directory under bench/fixes whose
+#      files are committed into each working copy before the run. SENTRY_DSN comes from .env.
 # Results: runs/bench/<label>/results.jsonl, one line per run.
 set -euo pipefail
 BENCH="$(cd "$(dirname "$0")" && pwd)"
@@ -21,6 +22,8 @@ fi
 RUNS="${BENCH_RUNS:-3}"
 MODEL="${BENCH_MODEL:-opencode-go/glm-5.3-flash}"
 TIMEOUT="${BENCH_TIMEOUT:-900}"
+FIX="${BENCH_FIX:-}"
+[[ -z "$FIX" || -d "$BENCH/fixes/$FIX" ]] || { echo "unknown fix: $FIX" >&2; exit 2; }
 OUT="$ROOT/runs/bench/$LABEL"
 mkdir -p "$OUT"
 
@@ -30,6 +33,11 @@ for task in "${TASKS[@]}"; do
     work="$OUT/$name"
     rm -rf "$work"
     "$BENCH/prepare.sh" "$task" "$work" >"$OUT/$name.prepare.log" 2>&1
+    if [[ -n "$FIX" ]]; then
+      cp -R "$BENCH/fixes/$FIX/." "$work/"
+      git -C "$work" add -A
+      git -C "$work" -c user.name=bench -c user.email=bench@localhost commit -qm "Apply fix $FIX"
+    fi
 
     mkdir -p "$work/.opencode"
     printf '{ "$schema": "https://opencode.ai/config.json", "plugins": ["%s"] }\n' "$ROOT/plugin" \
@@ -44,7 +52,7 @@ for task in "${TASKS[@]}"; do
       cd "$work"
       SENTRY_ENVIRONMENT=bench \
         OPENCODE_SENTRY_CAPTURE_CONTENT=true \
-        OPENCODE_SENTRY_TAGS="bench.label=$LABEL,bench.task=$task,bench.run=$run" \
+        OPENCODE_SENTRY_TAGS="bench.label=$LABEL,bench.task=$task,bench.run=$run,bench.fix=${FIX:-none}" \
         perl -e 'alarm shift; exec @ARGV' "$TIMEOUT" \
         opencode run --standalone --archived --auto --format json \
         --title "bench $LABEL/$name" --model "$MODEL" "$(cat "$BENCH/tasks/$task/prompt.md")"
@@ -57,11 +65,11 @@ for task in "${TASKS[@]}"; do
 
     passed=$([[ $check_code == 0 ]] && echo true || echo false)
     # opencode's JSON output covers the top-level session only; Sentry has the full picture incl. subagents.
-    jq -cs --arg label "$LABEL" --arg task "$task" --argjson run "$run" --arg model "$MODEL" \
+    jq -cs --arg label "$LABEL" --arg task "$task" --argjson run "$run" --arg model "$MODEL" --arg fix "${FIX:-none}" \
       --argjson exit "$exit_code" --argjson seconds "$duration" --argjson passed "$passed" '
       [.[] | select(.type == "step_finish") | .part.tokens] as $steps
       | [.[] | select(.type == "tool_use") | .part.state.status] as $tools
-      | {label: $label, task: $task, run: $run, model: $model, exit: $exit, seconds: $seconds, passed: $passed,
+      | {label: $label, task: $task, run: $run, model: $model, fix: $fix, exit: $exit, seconds: $seconds, passed: $passed,
          session: (first(.[] | .sessionID // empty) // null),
          model_calls: ($steps | length),
          input_tokens: ($steps | map(.input + .cache.read + .cache.write) | add // 0),
