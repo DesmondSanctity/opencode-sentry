@@ -1,0 +1,1 @@
+`go-flush -json -path testdata/vulnerable-project` reports `"Severity": "patch"` for github.com/dgrijalva/jwt-go even though it is already on its latest version (`"HasUpdate": false`). Severity should only be set when there is an update. Fix it in `getUpdateSeverity(current, latest string) string`, which should return "" when the two versions are the same.

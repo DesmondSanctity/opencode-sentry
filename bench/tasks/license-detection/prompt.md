@@ -1,0 +1,1 @@
+License detection is unreliable. github.com/dgrijalva/jwt-go's LICENSE is plain MIT text, but go-flush reports it as "Unknown". golang.org/x/mod's BSD-3-Clause license is sometimes reported as BSD-2-Clause, and the answer changes between runs. Make `detectLicenseFromContent(content string) string` correct and deterministic for every license it lists.

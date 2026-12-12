@@ -1,0 +1,1 @@
+This project has no tests. Add unit tests for the logic that doesn't need the network: `parseGoMod`, `getUpdateSeverity`, `detectLicenseFromContent`, `calculateHealthScore` and `aggregateResults`. They must pass with `go test ./...` and must not make network calls. Don't change main.go.
