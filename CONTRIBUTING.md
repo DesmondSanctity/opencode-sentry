@@ -39,7 +39,7 @@ Don't edit `plugin/src` while opencode is running with it. opencode hot-reloads 
 
 Releases are published to npm by GitHub Actions, through npm trusted publishing: no npm token is stored, and the package gets provenance.
 
-1. Bump `version` in `plugin/package.json` and `plugin/package-lock.json`, and commit.
+1. Bump `version` in `plugin/package.json` and `plugin/package-lock.json`, add the release to `CHANGELOG.md`, and commit.
 2. Push a tag that matches the version:
 
 ```bash
