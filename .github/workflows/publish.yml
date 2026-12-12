@@ -1,0 +1,32 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+# npm trusted publishing: authenticates with GitHub's OIDC token, so no npm token is stored, and adds provenance.
+permissions:
+  id-token: write
+  contents: read
+
+defaults:
+  run:
+    working-directory: plugin
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Tag matches package version
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "Tag $GITHUB_REF_NAME does not match package version $version"; exit 1; }
+      - run: npm ci
+      - run: npm run check
+      - run: npm publish

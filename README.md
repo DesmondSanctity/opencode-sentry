@@ -183,6 +183,12 @@ Tests run on payloads recorded from real opencode sessions, in [`plugin/test/fix
 
 To try a change end to end, run `scripts/trace.sh [provider/model]`. It runs opencode with the local plugin on a small sandbox task and sends the traces to the DSN in `.env`.
 
+To release, bump `version` in `plugin/package.json`, commit, then push a matching tag. GitHub Actions checks the package and publishes it to npm with provenance, through npm trusted publishing:
+
+```bash
+git tag v0.1.1 && git push origin v0.1.1
+```
+
 Don't edit `plugin/src` while opencode is running with it. opencode hot-reloads the plugin, which splits the turn in progress in two.
 
 ## License
