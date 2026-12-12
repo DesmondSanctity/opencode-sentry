@@ -46,4 +46,4 @@ Releases are published to npm by GitHub Actions, through npm trusted publishing:
 git tag v0.1.1 && git push origin v0.1.1
 ```
 
-The `Publish` workflow checks that the tag matches the package version, runs `npm run check`, then publishes.
+The `Publish` workflow checks that the tag matches the package version and that `CHANGELOG.md` has an entry for it, runs `npm run check`, publishes to npm, then creates the GitHub release with that changelog entry as its notes.

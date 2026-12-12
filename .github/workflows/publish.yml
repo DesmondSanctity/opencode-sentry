@@ -7,7 +7,7 @@ on:
 # npm trusted publishing: authenticates with GitHub's OIDC token, so no npm token is stored, and adds provenance.
 permissions:
   id-token: write
-  contents: read
+  contents: write
 
 defaults:
   run:
@@ -27,6 +27,17 @@ jobs:
         run: |
           version="$(node -p 'require("./package.json").version')"
           [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "Tag $GITHUB_REF_NAME does not match package version $version"; exit 1; }
+      - name: Release notes from the changelog
+        run: |
+          awk -v version="${GITHUB_REF_NAME#v}" '
+            index($0, "## [" version "]") == 1 { found = 1; next }
+            /^## \[/ || /^\[[^]]+\]: / { found = 0 }
+            found' ../CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no entry for $GITHUB_REF_NAME"; exit 1; }
       - run: npm ci
       - run: npm run check
       - run: npm publish
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
