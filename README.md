@@ -37,7 +37,13 @@ invoke_agent build                 one user turn
 
 You need opencode 2.5.1 or later and a Sentry project. Its DSN is under **Project Settings → Client Keys (DSN)**.
 
-Add the plugin to `opencode.json`, either in your project or in `~/.config/opencode/`. opencode installs it from npm on first start:
+Install it for every project:
+
+```bash
+opencode plugin add opencode-sentry
+```
+
+This installs the package from npm and adds it to your global config. To trace one project only, add it to that project's `opencode.json` instead; opencode installs it on first start:
 
 ```json
 {
