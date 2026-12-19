@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>opencode-sentry: Sentry Agent Tracing for opencode</title>
+  <meta name="description" content="An opencode plugin that sends every turn, model call and tool call to Sentry Agent Tracing, with tokens, cost and errors.">
+  <meta name="theme-color" content="#fdfcf7">
+  <meta property="og:title" content="opencode-sentry: Sentry Agent Tracing for opencode">
+  <meta property="og:description" content="Every turn, model call and tool call from opencode in Sentry, with tokens, cost and errors. One command to install.">
+  <meta property="og:image" content="https://desmondsanctity.github.io/opencode-sentry/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;500;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+  <script src="line-boil.js" defer></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="boil">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.4"/>
+    </filter>
+  </svg>
+
+  <header class="nav" data-scrolled="false">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top">opencode-sentry</a>
+      <nav aria-label="Page sections">
+        <a href="#how-it-works">How it works</a>
+        <a href="#demo">Demo</a>
+        <a href="#privacy">What it sends</a>
+      </nav>
+      <a class="nav-link" href="https://github.com/DesmondSanctity/opencode-sentry">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="project-stats">
+          <a class="stat-badge" data-stat="stars" href="https://github.com/DesmondSanctity/opencode-sentry" hidden><span aria-hidden="true">★</span> <span class="stat-label"></span></a>
+          <a class="stat-badge" data-stat="downloads" href="https://www.npmjs.com/package/opencode-sentry" hidden><span aria-hidden="true">↓</span> <span class="stat-label"></span></a>
+        </p>
+        <p class="chapter">Chapter 1 · The agent who left footprints</p>
+        <h1>Sentry Agent Tracing <span>for opencode</span></h1>
+        <p class="lede">opencode-sentry is a plugin that sends every turn, model call and tool call from opencode to Sentry. You can see what your agent did, how many tokens it used, what it cost and where it failed.</p>
+        <div class="install">
+          <code id="install-command">opencode plugin add opencode-sentry</code>
+          <button class="copy" type="button" data-copy="install-command" aria-label="Copy the install command">
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <p class="note">Then set <code>SENTRY_DSN</code> to your Sentry project's DSN.</p>
+      </div>
+
+      <div class="hero-panel panel speed-lines" aria-hidden="true">
+        <span class="sfx">ドン!</span>
+        <svg class="scene drawn" viewBox="0 0 520 420">
+          <path class="trail" d="M150 318 C 230 380, 300 250, 380 300 S 470 360, 500 330"/>
+          <g class="stop" transform="translate(208 344)"><rect x="-34" y="-17" width="68" height="34" rx="17"/><text y="6">chat</text></g>
+          <g class="stop" transform="translate(300 292)"><rect x="-34" y="-17" width="68" height="34" rx="17"/><text y="6">read</text></g>
+          <g class="stop" transform="translate(392 318)"><rect x="-34" y="-17" width="68" height="34" rx="17"/><text y="6">edit</text></g>
+          <g class="stop" transform="translate(468 352)"><rect x="-38" y="-17" width="76" height="34" rx="17"/><text y="6">shell</text></g>
+
+          <g class="robot" transform="translate(28 40)">
+            <line class="ink" x1="120" y1="40" x2="120" y2="14"/>
+            <path class="star" d="M120 0 l5 9 10 1.5 -7.5 7 2 10 -9.5 -5 -9.5 5 2 -10 -7.5 -7 10 -1.5z"/>
+            <rect class="paper ink" x="30" y="40" width="180" height="130" rx="44"/>
+            <rect class="screen" x="52" y="62" width="136" height="86" rx="28"/>
+            <ellipse class="eye-white" cx="92" cy="104" rx="17" ry="23"/>
+            <ellipse class="iris" cx="94" cy="108" rx="12" ry="17"/>
+            <circle class="shine" cx="88" cy="98" r="6"/>
+            <circle class="shine" cx="99" cy="116" r="2.5"/>
+            <ellipse class="eye-white" cx="148" cy="104" rx="17" ry="23"/>
+            <ellipse class="iris" cx="150" cy="108" rx="12" ry="17"/>
+            <circle class="shine" cx="144" cy="98" r="6"/>
+            <circle class="shine" cx="155" cy="116" r="2.5"/>
+            <path class="blush" d="M68 132 l6 -8 M76 134 l6 -8 M84 136 l6 -8 M152 136 l6 -8 M160 134 l6 -8 M168 132 l6 -8"/>
+            <path class="mouth" d="M112 130 q8 8 16 0"/>
+            <rect class="paper ink" x="78" y="170" width="84" height="66" rx="20"/>
+            <circle class="accent ink" cx="120" cy="200" r="11"/>
+            <path class="ink" d="M78 186 q-30 -6 -36 -34"/>
+            <path class="ink" d="M162 186 q26 8 34 34"/>
+            <path class="ink" d="M100 236 v26 M140 236 v26"/>
+          </g>
+
+          <g class="detective" transform="translate(372 104) scale(0.72)">
+            <path class="hair ink" d="M40 96 q-6 -70 64 -78 q70 0 66 74 l-18 -20 -14 22 -16 -26 -18 26 -14 -24 -14 22 -18 -18z"/>
+            <circle class="paper ink" cx="106" cy="112" r="64"/>
+            <path class="cap ink" d="M40 92 q66 -64 132 0 q-66 -18 -132 0z"/>
+            <path class="cap-brim ink" d="M150 88 q34 2 46 14 q-30 -2 -50 -6z"/>
+            <ellipse class="eye-dark" cx="84" cy="118" rx="11" ry="16"/>
+            <circle class="shine" cx="80" cy="111" r="4.5"/>
+            <circle class="lens-fill ink" cx="136" cy="122" r="34"/>
+            <ellipse class="eye-dark" cx="136" cy="122" rx="20" ry="27"/>
+            <circle class="shine" cx="128" cy="110" r="8"/>
+            <circle class="shine" cx="145" cy="134" r="3.5"/>
+            <path class="ink handle" d="M160 148 l34 40"/>
+            <path class="blush" d="M62 146 l5 -7 M70 148 l5 -7 M78 150 l5 -7"/>
+            <path class="mouth" d="M96 154 q8 -6 14 0"/>
+          </g>
+        </svg>
+        <p class="caption-box">The agent wanders. Sentry follows every step.</p>
+      </div>
+    </section>
+
+    <section class="section compare-section">
+      <h2 class="narration">Same bug fix. Traced two ways.</h2>
+      <figure class="panel compare-panel">
+        <div class="compare" style="--position: 50%">
+          <img src="assets/agents-after.webp" width="1600" height="900" alt="Sentry's Agents page with the plugin: estimated cost, one agent run, six tool calls and the conversation for the fix" decoding="async">
+          <div class="compare-before">
+            <img src="assets/agents-before.webp" width="1600" height="900" alt="Sentry's Agents page with stock opencode tracing: no data to plot and no results found" decoding="async">
+          </div>
+          <div class="compare-handle" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% stock tracing">
+            <span class="compare-grip" aria-hidden="true"></span>
+          </div>
+        </div>
+      </figure>
+      <div class="compare-legend">
+        <span class="bubble-tag">Before: stock tracing, an empty page</span>
+        <span class="hint">Drag to compare</span>
+        <span class="bubble-tag">After: opencode-sentry</span>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <h2>How it works</h2>
+      <div class="manga-page">
+        <article class="panel cell cell-tall">
+          <p class="caption-box"><b>1</b> You work in opencode as usual.</p>
+          <div class="cell-media terminal">
+            <video class="tui" src="assets/tui-fix.mp4" poster="assets/tui-fix-poster.webp" width="964" height="804" muted loop playsinline preload="metadata" aria-label="opencode fixing a bug in go-flush"></video>
+          </div>
+          <p class="cell-text">The plugin listens to opencode's own events, so nothing changes in how you prompt or review. Here glm-5.3-flash fixes a real bug in go-flush, at three times speed.</p>
+        </article>
+
+        <article class="panel cell">
+          <p class="caption-box"><b>2</b> Each turn becomes one trace.</p>
+          <img class="cell-media" src="assets/trace.webp" width="1310" height="420" alt="A trace with one invoke_agent span, seven chat spans and six execute_tool spans" loading="lazy" decoding="async">
+          <p class="cell-text">One <code>invoke_agent</code> span per turn, a <code>chat</code> span per model call and an <code>execute_tool</code> span per tool call. Stock tracing sent 903 spans for this turn, and the plugin sends 14.</p>
+        </article>
+
+        <article class="panel cell">
+          <p class="caption-box"><b>3</b> Tool calls keep their input and output.</p>
+          <img class="cell-media" src="assets/edit-span.webp" width="920" height="630" alt="An execute_tool edit span whose input holds the exact change the agent made" loading="lazy" decoding="async">
+          <p class="cell-text">With <code>captureContent</code> on, you can open any tool call and read exactly what the agent sent and got back, down to the edit it made.</p>
+        </article>
+
+        <article class="panel cell cell-wide">
+          <p class="caption-box"><b>4</b> Sessions replay as conversations.</p>
+          <img class="cell-media" src="assets/conversation.webp" width="1310" height="560" alt="Sentry's Conversations view replaying the session with its reasoning, tool calls and answer" loading="lazy" decoding="async">
+          <p class="cell-text">Every turn in a session shares a conversation ID, so Sentry's Conversations view shows the whole exchange, from your prompt to the agent's answer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <h2>Watch the demo</h2>
+      <p class="section-lede">The video follows one bug fix from stock tracing to the plugin. It then shows a 50-run benchmark, where the traces revealed that the same task cost five times more on some runs than on others.</p>
+      <div class="panel video speed-lines" data-video-id="WodizS2N44g">
+        <button class="video-play" type="button" aria-label="Play the demo video">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span class="video-label">Episode 1 · 2 min 46 s</span>
+        </button>
+      </div>
+      <a class="more" href="https://github.com/DesmondSanctity/opencode-sentry#benchmark">Read about the benchmark</a>
+    </section>
+
+    <section id="privacy" class="section">
+      <h2>What it sends</h2>
+      <div class="talk">
+        <svg class="talk-face drawn" viewBox="0 0 220 220" aria-hidden="true">
+          <path class="hair ink" d="M40 96 q-6 -70 64 -78 q70 0 66 74 l-18 -20 -14 22 -16 -26 -18 26 -14 -24 -14 22 -18 -18z"/>
+          <circle class="paper ink" cx="106" cy="112" r="64"/>
+          <path class="cap ink" d="M40 92 q66 -64 132 0 q-66 -18 -132 0z"/>
+          <ellipse class="eye-dark" cx="84" cy="118" rx="11" ry="16"/>
+          <circle class="shine" cx="80" cy="111" r="4.5"/>
+          <ellipse class="eye-dark" cx="128" cy="118" rx="11" ry="16"/>
+          <circle class="shine" cx="124" cy="111" r="4.5"/>
+          <path class="blush" d="M62 146 l5 -7 M70 148 l5 -7 M78 150 l5 -7 M128 150 l5 -7 M136 148 l5 -7 M144 146 l5 -7"/>
+          <path class="mouth" d="M98 150 q8 8 16 0"/>
+        </svg>
+        <div class="bubbles">
+          <div class="bubble">
+            <h3>Always</h3>
+            <p>Span names, timings and status, model and agent names, token counts, cost and session IDs. Error messages from failed calls are sent too, and they can include file paths.</p>
+          </div>
+          <div class="bubble">
+            <h3>Only with <code>captureContent</code></h3>
+            <p>Prompts, answers, reasoning, system instructions, and tool arguments and results. API keys, tokens and private keys are redacted before anything leaves your machine.</p>
+          </div>
+        </div>
+      </div>
+      <a class="more" href="https://github.com/DesmondSanctity/opencode-sentry#configuration">See every option</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="tbc">つづく <span>To be continued</span></p>
+      <p>opencode-sentry is MIT licensed and was built for the DEV Sentry Agent Tracing Challenge.</p>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/DesmondSanctity/opencode-sentry">GitHub</a>
+        <a href="https://www.npmjs.com/package/opencode-sentry">npm</a>
+        <a href="https://github.com/DesmondSanctity/opencode-sentry/blob/main/CONTRIBUTING.md">Contributing</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
