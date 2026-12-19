@@ -39,7 +39,7 @@ Don't edit `plugin/src` while opencode is running with it. opencode hot-reloads 
 
 ## Test fixtures
 
-`plugin/test/fixtures/subagent-run.jsonl` is a real opencode session on the `sandbox/calc` task, with a subagent. It was recorded with a throwaway plugin that wrote every hook call and bus event opencode passed it to a JSONL file, one line per record with the milliseconds since recording started. The log was then trimmed to session hooks, tool hooks and `session.*` events, and local paths were replaced with `/work` and `/home/user`.
+`plugin/test/fixtures/subagent-run.jsonl` is a real opencode session on the `sandbox/calc` task, with a subagent. It was recorded with a throwaway plugin that wrote every hook call and bus event opencode passed it to a JSONL file, one line per record with the milliseconds since recording started. The log was then trimmed to session hooks, tool hooks and `session.*` events, and local paths were replaced with `/work` and `/tmp`.
 
 To cover a case the fixture doesn't have, such as compaction or a retry, record a session the same way and check the file for anything private before committing it, since a recording holds the session's prompts, code and tool output.
 
