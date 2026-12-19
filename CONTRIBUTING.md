@@ -37,6 +37,12 @@ Don't edit `plugin/src` while opencode is running with it. opencode hot-reloads 
 - **Comments explain why, not what.** A comment is for a constraint or quirk the code can't show.
 - **Tests use real payloads** recorded from opencode sessions, in `plugin/test/fixtures`. Test behaviour through public functions. A bug fix comes with a test that fails without it.
 
+## Test fixtures
+
+`plugin/test/fixtures/subagent-run.jsonl` is a real opencode session on the `sandbox/calc` task, with a subagent. It was recorded with a throwaway plugin that wrote every hook call and bus event opencode passed it to a JSONL file, one line per record with the milliseconds since recording started. The log was then trimmed to session hooks, tool hooks and `session.*` events, and local paths were replaced with `/work` and `/home/user`.
+
+To cover a case the fixture doesn't have, such as compaction or a retry, record a session the same way and check the file for anything private before committing it, since a recording holds the session's prompts, code and tool output.
+
 ## Releasing
 
 Releases are published to npm by GitHub Actions, through npm trusted publishing: no npm token is stored, and the package gets provenance.
