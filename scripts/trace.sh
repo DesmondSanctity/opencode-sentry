@@ -13,7 +13,7 @@ MODEL="${1:-${_MODEL_FROM_ENV:-${OPENCODE_MODEL:-}}}"
 
 NAME="trace-$(date +%Y%m%d-%H%M%S)${MODEL:+-${MODEL//\//_}}"
 WORK="$ROOT/runs/$NAME"
-mkdir -p "$ROOT/runs"; cp -R "$ROOT/sandbox/spike" "$WORK"
+mkdir -p "$ROOT/runs"; cp -R "$ROOT/sandbox/calc" "$WORK"
 mkdir -p "$WORK/.opencode"
 cat > "$WORK/.opencode/opencode.jsonc" <<JSON
 { "\$schema": "https://opencode.ai/config.json", "plugins": ["$ROOT/plugin"] }

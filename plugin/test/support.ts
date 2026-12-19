@@ -6,7 +6,7 @@ import type { SessionHook, ToolHook } from "../src/opencode.js"
 import type { Signal } from "../src/signals.js"
 import type { AttributeValue, Attributes, SpanHandle, SpanSink, SpanStart } from "../src/sink.js"
 
-/** One line of a probe recording: a hook call or a bus event, `ms` after the probe loaded. */
+/** One line of a recorded opencode session: a hook call or a bus event, `ms` after recording started. */
 export interface FixtureRecord {
   readonly ms: number
   readonly source: string

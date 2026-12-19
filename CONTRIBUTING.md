@@ -22,6 +22,8 @@ scripts/trace.sh [provider/model]
 
 It runs stock opencode with the local plugin on a small sandbox task and sends the traces to your Sentry project.
 
+To see what stock opencode sends without the plugin, run `scripts/stock-tracing.sh`. It points opencode's built-in OpenTelemetry export at the same Sentry project, so you can compare the two in Sentry.
+
 Don't edit `plugin/src` while opencode is running with it. opencode hot-reloads the plugin, which splits the turn in progress in two.
 
 ## Guidelines
