@@ -4,6 +4,8 @@ Sentry Agent Tracing for [opencode](https://github.com/anomalyco/opencode). Ever
 
 It's an opencode plugin, so it works with stock opencode and any provider opencode supports. No fork, no proxy, no per-provider code.
 
+See it in action on the [project site](https://desmondsanctity.github.io/opencode-sentry/), which has a before-and-after comparison and the demo video.
+
 ## Why
 
 opencode can already export OpenTelemetry traces. Pointed at Sentry, one short session sends about 1,500 spans, nearly all internal plumbing (`KV.get`, `sql.transaction`, `Session.get`). The model calls are in there, but they carry no `sentry.op`, so Sentry's Agents dashboard stays empty.
